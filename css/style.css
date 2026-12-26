@@ -37,7 +37,7 @@
   .pitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#f7fafb;
          border:1px solid var(--line);border-radius:9px;padding:5px 7px;margin-bottom:6px;cursor:grab}
   .pitem:hover{border-color:var(--accent);background:#eef8f7}
-  .pitem svg{width:48px;height:34px;flex:0 0 48px;overflow:visible}
+  .pitem svg{width:56px;height:40px;flex:0 0 56px;overflow:visible}
   .pitem .nm{font-size:12px}
   .pitem .en{font-size:10px;color:var(--muted)}
   .lib-empty{color:var(--muted);font-size:12px;padding:10px 2px}

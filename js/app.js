@@ -442,10 +442,12 @@ function renderLibrary(){
     g.appendChild(head);
     var body=document.createElement("div"); body.className="catbody"+(isColl?" collapsed":"");
     list.forEach(function(k){
-      var t=TYPES[k], vw=Math.max(t.w+20,64), vh=Math.max(t.h+20,58);
+      var t=TYPES[k], iw=t.iw||t.w, ih=t.ih||t.h;
+      var vw=Math.max(iw+20,64), vh=Math.max(ih+20,58);
       var vb=(-vw/2)+" "+(-vh/2)+" "+vw+" "+vh;
+      var art=t.icon||t.svg;
       var b=document.createElement("button"); b.className="pitem"; b.draggable=true;
-      b.innerHTML='<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid meet">'+(t.svg||
+      b.innerHTML='<svg viewBox="'+vb+'" preserveAspectRatio="xMidYMid meet">'+(art||
         '<text x="0" y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#2a3642">T</text>')+
         '</svg><span><span class="nm">'+t.name+'</span><br><span class="en">'+t.en+'</span></span>';
       b.onclick=()=>addNode(k,null,null);
@@ -731,5 +733,6 @@ renderDefs();
 if(!load()){var d=tdlasTemplate();state.nodes=d.nodes;state.edges=d.edges;}
 renderAll();
 syncKindDot();
+fitView();
 setTimeout(fitView,60);
 window.addEventListener("resize",applyView);

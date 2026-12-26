@@ -2,26 +2,30 @@
 
 var TYPES={
   laser:{cat:"光源/电子学",name:"激光源模块",en:"Laser",w:96,h:46,ports:["e","w","s"],label:"ICL",
-    svg:'<ellipse cx="0" cy="23" rx="40" ry="5" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-46" y="-21" width="84" height="42" rx="7" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
-         '<rect x="-46" y="7" width="84" height="14" rx="7" fill="#56666f" opacity=".30"/>'+
-         '<rect x="-46" y="-21" width="84" height="8" rx="7" fill="#fff" opacity=".35"/>'+
-         '<circle cx="-41" cy="-16" r="1.2" fill="#56666f"/><circle cx="27" cy="-16" r="1.2" fill="#56666f"/>'+
-         '<rect x="-39" y="-13" width="34" height="26" rx="3" fill="url(#g-panel)" stroke="#000" stroke-opacity=".45"/>'+
-         '<circle cx="-32" cy="-6" r="2.4" fill="#d84a3a"/><circle cx="-32" cy="5" r="2.4" fill="#3f9d63"/>'+
-         '<rect x="-22" y="-9" width="6" height="6" rx="1" fill="#c2cfd6"/><rect x="-13" y="-9" width="6" height="6" rx="1" fill="#c2cfd6"/>'+
-         '<line x1="-22" y1="2" x2="-10" y2="2" stroke="#6f8089" stroke-width="1.5"/><line x1="-22" y1="6" x2="-14" y2="6" stroke="#6f8089" stroke-width="1.5"/>'+
-         '<rect x="30" y="-13" width="12" height="26" rx="2" fill="url(#g-metal-dark)"/>'+
+    svg:'<ellipse cx="0" cy="25" rx="40" ry="5" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-48,-23 48,-23 55,-28 -41,-28" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="48,-23 55,-28 55,18 48,23" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-48" y="-23" width="96" height="46" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
+         '<rect x="-48" y="-23" width="5" height="46" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-48" y="11" width="96" height="12" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-42" cy="-17" r="1.2" fill="#56666f"/><circle cx="42" cy="-17" r="1.2" fill="#2b3a42"/>'+
+         '<rect x="-39" y="-13" width="30" height="26" rx="3" fill="url(#g-panel)" stroke="#000" stroke-opacity=".45"/>'+
+         '<circle cx="-33" cy="-6" r="2.4" fill="#d84a3a"/><circle cx="-33" cy="5" r="2.4" fill="#3f9d63"/>'+
+         '<rect x="-24" y="-9" width="6" height="6" rx="1" fill="#c2cfd6"/><rect x="-15" y="-9" width="6" height="6" rx="1" fill="#c2cfd6"/>'+
+         '<line x1="-24" y1="2" x2="-12" y2="2" stroke="#6f8089" stroke-width="1.5"/><line x1="-24" y1="6" x2="-16" y2="6" stroke="#6f8089" stroke-width="1.5"/>'+
+         '<rect x="28" y="-13" width="12" height="26" rx="2" fill="url(#g-metal-dark)"/>'+
          '<circle cx="45" cy="0" r="7" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1.1"/>'+
          '<circle cx="45" cy="0" r="4.6" fill="#e0531f" stroke="#9c3a14" stroke-width="1"/>'+
          '<circle cx="43.6" cy="-1.4" r="1.4" fill="#ffb59a" opacity=".85"/>'+
          '<rect x="-39" y="10" width="14" height="5" rx="1" fill="#56666f" opacity=".35"/>'},
   module:{cat:"光源/电子学",name:"通用机箱模块",en:"Module",w:96,h:46,ports:["e","w"],label:"Driver",
-    svg:'<ellipse cx="0" cy="23" rx="40" ry="5" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-46" y="-21" width="92" height="42" rx="7" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
-         '<rect x="-46" y="7" width="92" height="14" rx="7" fill="#56666f" opacity=".30"/>'+
-         '<rect x="-46" y="-21" width="92" height="8" rx="7" fill="#fff" opacity=".35"/>'+
-         '<circle cx="-41" cy="-16" r="1.2" fill="#56666f"/><circle cx="41" cy="-16" r="1.2" fill="#56666f"/>'+
+    svg:'<ellipse cx="0" cy="25" rx="40" ry="5" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-48,-23 48,-23 55,-28 -41,-28" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="48,-23 55,-28 55,18 48,23" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-48" y="-23" width="96" height="46" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
+         '<rect x="-48" y="-23" width="5" height="46" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-48" y="11" width="96" height="12" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-42" cy="-17" r="1.2" fill="#56666f"/><circle cx="42" cy="-17" r="1.2" fill="#2b3a42"/>'+
          '<rect x="-39" y="-13" width="26" height="26" rx="3" fill="url(#g-panel)" stroke="#000" stroke-opacity=".45"/>'+
          '<rect x="-35" y="-8" width="6" height="6" rx="1" fill="#c2cfd6"/><rect x="-25" y="-8" width="6" height="6" rx="1" fill="#c2cfd6"/>'+
          '<rect x="-35" y="3" width="6" height="6" rx="1" fill="#c2cfd6"/><rect x="-25" y="3" width="6" height="6" rx="1" fill="#c2cfd6"/>'+
@@ -31,13 +35,15 @@ var TYPES={
          '<rect x="-4" y="8" width="40" height="3" rx="1.5" fill="#56666f" opacity=".55"/>'+
          '<rect x="-39" y="10" width="14" height="5" rx="1" fill="#56666f" opacity=".35"/>'},
   lockin:{cat:"光源/电子学",name:"锁相/采集机箱",en:"Lock-in / DAQ",w:100,h:54,ports:["w","e"],label:"Lock-in",
-    svg:'<ellipse cx="0" cy="27" rx="42" ry="5" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-48" y="-25" width="96" height="50" rx="7" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
-         '<rect x="-48" y="10" width="96" height="15" rx="7" fill="#56666f" opacity=".30"/>'+
-         '<rect x="-48" y="-25" width="96" height="9" rx="7" fill="#fff" opacity=".35"/>'+
-         '<circle cx="-43" cy="-20" r="1.2" fill="#56666f"/><circle cx="43" cy="-20" r="1.2" fill="#56666f"/>'+
-         '<rect x="-41" y="-18" width="50" height="26" rx="3" fill="url(#g-panel)" stroke="#000" stroke-opacity=".45"/>'+
-         '<polyline points="-37,-5 -30,-5 -26,-12 -20,6 -14,-11 -8,-5 -1,-5" fill="none" stroke="#57e0a0" stroke-width="1.7"/>'+
+    svg:'<ellipse cx="0" cy="29" rx="42" ry="5" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-50,-27 50,-27 57,-32 -43,-32" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="50,-27 57,-32 57,22 50,27" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-50" y="-27" width="100" height="54" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.3"/>'+
+         '<rect x="-50" y="-27" width="5" height="54" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-50" y="13" width="100" height="14" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-44" cy="-21" r="1.2" fill="#56666f"/><circle cx="44" cy="-21" r="1.2" fill="#2b3a42"/>'+
+         '<rect x="-42" y="-18" width="50" height="26" rx="3" fill="url(#g-panel)" stroke="#000" stroke-opacity=".45"/>'+
+         '<polyline points="-38,-5 -31,-5 -27,-12 -21,6 -15,-11 -9,-5 -2,-5" fill="none" stroke="#57e0a0" stroke-width="1.7"/>'+
          '<circle cx="22" cy="-6" r="7.5" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1.1"/>'+
          '<circle cx="22" cy="-6" r="5.4" fill="#93a3ab" stroke="#33424a" stroke-width="1"/><circle cx="22" cy="-6" r="2.2" fill="#33424a"/>'+
          '<line x1="22" y1="-12" x2="22" y2="-9" stroke="#33424a" stroke-width="1.2"/>'+
@@ -105,12 +111,13 @@ var TYPES={
          '<circle cx="-5.5" cy="-24" r="2.2" fill="#ecc97e"/><circle cx="5.5" cy="-24" r="2.2" fill="#ecc97e"/>'+
          '<rect x="-8.5" y="-8" width="6" height="2.4" rx="1" fill="#8a6a24"/><rect x="2.5" y="-8" width="6" height="2.4" rx="1" fill="#8a6a24"/>'},
   detector:{cat:"气体/探测",name:"光电探测器",en:"Detector",w:52,h:54,ports:["w","e","s"],label:"PD",
-    svg:'<ellipse cx="0" cy="27" rx="18" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-20" y="-21" width="40" height="42" rx="5" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-20" y="11" width="40" height="10" rx="5" fill="#56666f" opacity=".26"/>'+
-         '<rect x="-20" y="-21" width="40" height="9" rx="5" fill="#fff" opacity=".3"/>'+
-         '<circle cx="-15" cy="-16" r="1.2" fill="#56666f"/><circle cx="15" cy="-16" r="1.2" fill="#56666f"/>'+
-         '<circle cx="-15" cy="16" r="1.2" fill="#56666f"/><circle cx="15" cy="16" r="1.2" fill="#56666f"/>'+
+    svg:'<ellipse cx="0" cy="29" rx="18" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-26,-27 26,-27 32,-31 -20,-31" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="26,-27 32,-31 32,23 26,27" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-26" y="-27" width="52" height="54" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-26" y="-27" width="5" height="54" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-26" y="13" width="52" height="10" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-19" cy="-21" r="1.2" fill="#56666f"/><circle cx="19" cy="-21" r="1.2" fill="#2b3a42"/>'+
          '<rect x="-12" y="-18" width="24" height="6" rx="1.5" fill="url(#g-metal-dark)"/>'+
          '<circle cx="0" cy="-5" r="12" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1.2"/>'+
          '<circle cx="0" cy="-5" r="9.5" fill="url(#g-metal)" stroke="#56666f" stroke-width="1"/>'+
@@ -122,9 +129,11 @@ var TYPES={
          '<line x1="-8" y1="21" x2="-8" y2="29" stroke="#33424a" stroke-width="2.4"/>'+
          '<line x1="8" y1="21" x2="8" y2="29" stroke="#33424a" stroke-width="2.4"/>'},
   camera:{cat:"气体/探测",name:"相机 / CCD",en:"Camera",w:66,h:50,ports:["w","e"],label:"CCD",
-    svg:'<ellipse cx="0" cy="24" rx="29" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-31" y="-17" rx="5" width="62" height="34" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-31" y="-17" width="62" height="8" rx="5" fill="#fff" opacity=".28"/>'+
+    svg:'<ellipse cx="0" cy="27" rx="29" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-31,-17 31,-17 37,-21 -25,-21" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="31,-17 37,-21 37,19 31,23" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-31" y="-17" width="62" height="34" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-31" y="-17" width="5" height="34" fill="#ffffff" opacity=".18"/>'+
          '<circle cx="-26" cy="-12" r="1.2" fill="#56666f"/><circle cx="-26" cy="12" r="1.2" fill="#56666f"/>'+
          '<rect x="-31" y="-7" width="8" height="14" fill="#8b99a2" opacity=".7"/>'+
          '<rect x="10" y="-11" width="15" height="22" rx="2.5" fill="url(#g-metal-dark)"/>'+
@@ -181,8 +190,11 @@ var TYPES={
          '<rect x="-86" y="-20" width="13" height="40" rx="2.5" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/>'+
          '<rect x="73" y="-20" width="13" height="40" rx="2.5" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/>'},
   aom:{cat:"光学元件",name:"声光调制器",en:"AOM",w:60,h:48,ports:["w","e"],label:"AOM",
-    svg:'<ellipse cx="0" cy="23" rx="26" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-27" y="-17" width="54" height="34" rx="5" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+    svg:'<ellipse cx="0" cy="25" rx="26" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-27,-17 27,-17 33,-21 -21,-21" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="27,-17 33,-21 33,19 27,23" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-27" y="-17" width="54" height="34" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-27" y="-17" width="5" height="34" fill="#ffffff" opacity=".18"/>'+
          '<rect x="-16" y="-24" width="32" height="9" rx="2" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/>'+
          '<line x1="-6" y1="-24" x2="-6" y2="-17" stroke="#33424a" stroke-width="1.4"/>'+
          '<rect x="-20" y="-10" width="40" height="20" rx="2" fill="url(#g-glass)" stroke="#5fa8bf" stroke-width="1"/>'+
@@ -190,8 +202,12 @@ var TYPES={
   bpd:{cat:"气体/探测",name:"平衡探测器",en:"BPD",w:66,h:50,ports:["w","e"],label:"BPD",
     svg:'<ellipse cx="0" cy="24" rx="30" ry="4" fill="#1f2d33" opacity=".16"/>'+
          '<rect x="-26" y="14" width="52" height="6" rx="2" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/>'+
-         '<rect data-body x="-26" y="-14" width="20" height="26" rx="4" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.1"/>'+
-         '<rect x="6" y="-14" width="20" height="26" rx="4" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.1"/>'+
+         '<polygon points="-26,-14 -6,-14 -2,-17 -30,-17" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="-6,-14 -2,-17 -2,12 -6,14" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-26" y="-14" width="20" height="26" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.1"/>'+
+         '<polygon points="6,-14 26,-14 30,-17 10,-17" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="26,-14 30,-17 30,12 26,14" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="6" y="-14" width="20" height="26" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.1"/>'+
          '<circle cx="-16" cy="-1" r="8" fill="url(#g-metal-dark)"/><circle cx="-16" cy="-1" r="5" fill="url(#g-lenscap)"/><circle cx="-16" cy="-1" r="2.6" fill="#57e0a0" opacity=".55"/>'+
          '<circle cx="16" cy="-1" r="8" fill="url(#g-metal-dark)"/><circle cx="16" cy="-1" r="5" fill="url(#g-lenscap)"/><circle cx="16" cy="-1" r="2.6" fill="#57e0a0" opacity=".55"/>'+
          '<line x1="-16" y1="12" x2="-16" y2="14" stroke="#33424a" stroke-width="2"/><line x1="16" y1="12" x2="16" y2="14" stroke="#33424a" stroke-width="2"/>'},
@@ -216,11 +232,13 @@ var TYPES={
          '<rect x="-7" y="5" width="14" height="2" rx="1" fill="#93a3ab" opacity=".6"/><rect x="-7" y="9" width="10" height="2" rx="1" fill="#93a3ab" opacity=".6"/>'+
          '<rect x="-15" y="18" width="30" height="6" rx="3" fill="#56666f" opacity=".25"/>'},
   mfc:{cat:"气路/气源",name:"质量流量计",en:"MFC",w:64,h:44,ports:["w","e"],label:"MFC",
-    svg:'<ellipse cx="0" cy="21" rx="27" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-30" y="-17" width="60" height="34" rx="6" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-30" y="8" width="60" height="9" rx="6" fill="#56666f" opacity=".26"/>'+
-         '<rect x="-30" y="-17" width="60" height="7" rx="6" fill="#fff" opacity=".28"/>'+
-         '<circle cx="-26" cy="-12" r="1.1" fill="#56666f"/><circle cx="26" cy="-12" r="1.1" fill="#56666f"/>'+
+    svg:'<ellipse cx="0" cy="23" rx="27" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-32,-22 32,-22 39,-26 -25,-26" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="32,-22 39,-26 39,18 32,22" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-32" y="-22" width="64" height="44" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-32" y="-22" width="5" height="44" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-32" y="9" width="64" height="11" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-26" cy="-16" r="1.1" fill="#56666f"/><circle cx="26" cy="-16" r="1.1" fill="#2b3a42"/>'+
          '<rect x="-24" y="-11" width="13" height="22" rx="2" fill="url(#g-glass)" stroke="#5fa8bf" stroke-width="1"/>'+
          '<line x1="-20" y1="-7" x2="-16" y2="-7" stroke="#5fa8bf" stroke-width=".7"/><line x1="-20" y1="0" x2="-16" y2="0" stroke="#5fa8bf" stroke-width=".7"/><line x1="-20" y1="7" x2="-16" y2="7" stroke="#5fa8bf" stroke-width=".7"/>'+
          '<circle cx="-17.5" cy="3" r="2.2" fill="#e0531f"/>'+
@@ -258,11 +276,13 @@ var TYPES={
          '<line x1="-4.5" y1="-15" x2="4.5" y2="-15" stroke="#9c7a34" stroke-width="1"/><line x1="0" y1="-19.5" x2="0" y2="-10.5" stroke="#9c7a34" stroke-width="1"/>'},
   /* ---------- 电子学仪器 ---------- */
   fg:{cat:"光源/电子学",name:"函数发生器",en:"Function gen.",w:84,h:50,ports:["w","e"],label:"FG",
-    svg:'<ellipse cx="0" cy="24" rx="37" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-41" y="-19" width="82" height="38" rx="7" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-41" y="8" width="82" height="11" rx="7" fill="#56666f" opacity=".28"/>'+
-         '<rect x="-41" y="-19" width="82" height="8" rx="7" fill="#fff" opacity=".3"/>'+
-         '<circle cx="-36" cy="-14" r="1.2" fill="#56666f"/><circle cx="36" cy="-14" r="1.2" fill="#56666f"/>'+
+    svg:'<ellipse cx="0" cy="27" rx="37" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-42,-25 42,-25 49,-30 -35,-30" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="42,-25 49,-30 49,20 42,25" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-42" y="-25" width="84" height="50" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-42" y="-25" width="5" height="50" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-42" y="9" width="84" height="11" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-36" cy="-19" r="1.2" fill="#56666f"/><circle cx="36" cy="-19" r="1.2" fill="#2b3a42"/>'+
          '<rect x="-36" y="-13" width="36" height="26" rx="2" fill="url(#g-panel)" stroke="#000" stroke-opacity=".4"/>'+
          '<polyline points="-33,2 -28,-7 -23,7 -18,-2 -13,2" fill="none" stroke="#57e0a0" stroke-width="1.5"/>'+
          '<rect x="10" y="-11" width="8" height="8" rx="1" fill="#93a3ab" stroke="#33424a" stroke-width=".8"/><rect x="22" y="-11" width="8" height="8" rx="1" fill="#93a3ab" stroke="#33424a" stroke-width=".8"/>'+
@@ -270,18 +290,22 @@ var TYPES={
          '<circle cx="34" cy="-5" r="6" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/>'+
          '<circle cx="34" cy="-5" r="4.2" fill="#93a3ab" stroke="#33424a" stroke-width=".9"/><circle cx="34" cy="-5" r="1.6" fill="#33424a"/>'},
   tia:{cat:"光源/电子学",name:"跨阻放大器",en:"TIA",w:56,h:44,ports:["w","e"],label:"TIA",
-    svg:'<ellipse cx="0" cy="21" rx="25" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-24" y="-17" width="48" height="34" rx="6" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-24" y="-17" width="48" height="7" rx="6" fill="#fff" opacity=".28"/>'+
+    svg:'<ellipse cx="0" cy="23" rx="25" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-28,-22 28,-22 34,-26 -22,-26" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="28,-22 34,-26 34,18 28,22" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-28" y="-22" width="56" height="44" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-28" y="-22" width="5" height="44" fill="#ffffff" opacity=".18"/>'+
          '<circle cx="-24" cy="0" r="6" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/><circle cx="-24" cy="0" r="3" fill="#c2cfd6"/><circle cx="-24" cy="0" r="1.4" fill="#33424a"/>'+
          '<circle cx="24" cy="0" r="6" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1"/><circle cx="24" cy="0" r="3" fill="#c2cfd6"/><circle cx="24" cy="0" r="1.4" fill="#33424a"/>'+
          '<path d="M-8 10 L12 0 L-8 -10 Z" fill="#eef4f5" stroke="#93a3ab" stroke-width="1"/>'+
          '<circle cx="2" cy="0" r="1.6" fill="#33424a"/>'+
          '<rect x="-10" y="11" width="14" height="4" rx="1" fill="#56666f" opacity=".35"/>'},
   pc:{cat:"光源/电子学",name:"计算机",en:"PC",w:70,h:54,ports:["w","e"],label:"PC",
-    svg:'<ellipse cx="0" cy="27" rx="31" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-30" y="-22" width="60" height="38" rx="5" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-30" y="-22" width="60" height="8" rx="5" fill="#fff" opacity=".28"/>'+
+    svg:'<ellipse cx="0" cy="29" rx="31" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-30,-22 30,-22 37,-27 -23,-27" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="30,-22 37,-27 37,16 30,21" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-30" y="-22" width="60" height="38" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-30" y="-22" width="5" height="38" fill="#ffffff" opacity=".18"/>'+
          '<rect x="-25" y="-17" width="50" height="27" rx="2" fill="url(#g-panel)" stroke="#000" stroke-opacity=".4"/>'+
          '<rect x="-21" y="-13" width="21" height="18" rx="1.5" fill="#26363f" stroke="#3f555f" stroke-width=".8"/>'+
          '<rect x="4" y="-13" width="16" height="18" rx="1.5" fill="#26363f" stroke="#3f555f" stroke-width=".8"/>'+
@@ -293,11 +317,13 @@ var TYPES={
          '<rect x="-22" y="21" width="44" height="5" rx="2" fill="url(#g-metal)" stroke="#56666f" stroke-width="1"/>'+
          '<line x1="-16" y1="23.5" x2="16" y2="23.5" stroke="#c2cfd6" stroke-width="1"/>'},
   scope:{cat:"光源/电子学",name:"示波器",en:"Oscilloscope",w:84,h:54,ports:["w","e"],label:"Scope",
-    svg:'<ellipse cx="0" cy="26" rx="37" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-41" y="-21" width="82" height="42" rx="7" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
-         '<rect x="-41" y="10" width="82" height="11" rx="7" fill="#56666f" opacity=".28"/>'+
-         '<rect x="-41" y="-21" width="82" height="9" rx="7" fill="#fff" opacity=".3"/>'+
-         '<circle cx="-36" cy="-16" r="1.2" fill="#56666f"/><circle cx="36" cy="-16" r="1.2" fill="#56666f"/>'+
+    svg:'<ellipse cx="0" cy="28" rx="37" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-42,-27 42,-27 49,-32 -35,-32" fill="#d9e6ec" stroke="#56666f" stroke-width="1"/>'+
+         '<polygon points="42,-27 49,-32 49,22 42,27" fill="#52636c" stroke="#2b3a42" stroke-width="1"/>'+
+         '<rect data-body x="-42" y="-27" width="84" height="54" fill="url(#g-metal)" stroke="#56666f" stroke-width="1.2"/>'+
+         '<rect x="-42" y="-27" width="5" height="54" fill="#ffffff" opacity=".18"/>'+
+         '<rect x="-42" y="13" width="84" height="11" fill="#56666f" opacity=".26"/>'+
+         '<circle cx="-36" cy="-21" r="1.2" fill="#56666f"/><circle cx="36" cy="-21" r="1.2" fill="#2b3a42"/>'+
          '<rect x="-37" y="-15" width="50" height="30" rx="2" fill="url(#g-panel)" stroke="#000" stroke-opacity=".4"/>'+
          '<polyline points="-34,0 -28,-9 -22,7 -16,-3 -10,2" fill="none" stroke="#57e0a0" stroke-width="1.5"/>'+
          '<polyline points="-34,7 -28,1 -22,11 -16,1 -10,7" fill="none" stroke="#d9a514" stroke-width="1.3"/>'+
@@ -306,9 +332,11 @@ var TYPES={
          '<circle cx="26" cy="13" r="5" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width=".9"/><circle cx="26" cy="13" r="3.4" fill="#93a3ab" stroke="#33424a" stroke-width=".8"/><circle cx="26" cy="13" r="1.4" fill="#33424a"/>'+
          '<circle cx="-28" cy="18" r="2.6" fill="#26363f" stroke="#000" stroke-width=".8"/><circle cx="-16" cy="18" r="2.6" fill="#26363f" stroke="#000" stroke-width=".8"/>'},
   daq:{cat:"光源/电子学",name:"DAQ 采集卡",en:"DAQ",w:60,h:40,ports:["w","e"],label:"DAQ",
-    svg:'<ellipse cx="0" cy="19" rx="26" ry="4" fill="#1f2d33" opacity=".16"/>'+
-         '<rect data-body x="-29" y="-15" width="48" height="30" rx="3" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1.1"/>'+
-         '<rect x="-29" y="-15" width="48" height="6" rx="3" fill="#fff" opacity=".16"/>'+
+    svg:'<ellipse cx="0" cy="20" rx="26" ry="4" fill="#1f2d33" opacity=".16"/>'+
+         '<polygon points="-30,-20 30,-20 36,-24 -24,-24" fill="#7d8f98" stroke="#2b3a42" stroke-width="1"/>'+
+         '<polygon points="30,-20 36,-24 36,16 30,20" fill="#2b3a42" stroke="#1b282e" stroke-width="1"/>'+
+         '<rect data-body x="-30" y="-20" width="48" height="40" fill="url(#g-metal-dark)" stroke="#2b3a42" stroke-width="1.1"/>'+
+         '<rect x="-30" y="-20" width="5" height="40" fill="#ffffff" opacity=".14"/>'+
          '<rect x="-24" y="-9" width="28" height="18" rx="2" fill="url(#g-panel)" stroke="#000" stroke-opacity=".4"/>'+
          '<line x1="-20" y1="-3" x2="-6" y2="-3" stroke="#57e0a0" stroke-width="1.4"/>'+
          '<line x1="-20" y1="2" x2="-10" y2="2" stroke="#6f8089" stroke-width="1.1"/>'+
