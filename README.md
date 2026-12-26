@@ -18,6 +18,7 @@
 | `js/templates.js` | 默认案例模板：TDLAS / LITES 装置链路，以及 TDLAS / LITES 原理示意链。 |
 | `js/app.js` | 状态唯一数据源、手写 SVG 图层渲染、器件库、属性面板、存取/快捷键/模板/对齐/复制粘贴与导出回调。 |
 | `tests/selftest.js` | 无依赖静态自检：校验器件字段/端口/分类与模板边引用一致性，`node tests/selftest.js` 运行。 |
+| `docs/COMPETITORS.md` | 同类开源编辑器对标调研与取舍依据（交互/图元/导出/架构借鉴与避坑项）。 |
 | `README.md` | 本说明。 |
 
 ## 器件库（光路/原理器件 + 流程图元 + 文本标注）
