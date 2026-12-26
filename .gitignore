@@ -1,0 +1,8 @@
+# 系统 / 编辑器临时文件
+Thumbs.db
+Desktop.ini
+~$*
+*.tmp
+.DS_Store
+.vscode/
+.idea/

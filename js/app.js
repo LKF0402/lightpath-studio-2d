@@ -49,7 +49,7 @@ function load(){
   try{
     var d=JSON.parse(localStorage.getItem(STORE_KEY));
     if(d&&d.nodes){ state.nodes=d.nodes; state.edges=d.edges||[];
-      state.settings=Object.assign(state.settings,d.settings||{}); return true; }
+      state.settings=Object.assign(state.settings,d.settings||{}); purgeEdges(); return true; }
   }catch(_){}
   return false;
 }
@@ -106,6 +106,11 @@ function mk(tag,attrs,parent){
   for(var k in attrs){ if(k==="text") e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); }
   if(parent) parent.appendChild(e); return e;
 }
+function escAttr(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function purgeEdges(){
+  var ids={}; state.nodes.forEach(function(n){ids[n.id]=1});
+  state.edges=state.edges.filter(function(e){return ids[e.from.n]&&ids[e.to.n]});
+}
 function renderDefs(){
   var defs=document.getElementById("defs");
   Object.keys(KIND).forEach(function(k){
@@ -116,6 +121,15 @@ function renderDefs(){
       mk("path",{d:"M0,0 L8,3 L0,6 Z",fill:KIND[k].color},m);
     }
   });
+}
+function ensureColorMarker(id,color){
+  var defs=document.getElementById("defs");
+  var m=document.getElementById(id);
+  if(!m){
+    m=mk("marker",{id:id,markerWidth:9,markerHeight:9,refX:7.5,refY:3,
+      orient:"auto",markerUnits:"userSpaceOnUse"},defs);
+    mk("path",{d:"M0,0 L8,3 L0,6 Z",fill:color},m);
+  }else{ var p=m.querySelector("path"); if(p) p.setAttribute("fill",color); }
 }
 function applyView(){
   document.getElementById("viewport").setAttribute("transform",
@@ -128,7 +142,8 @@ function renderRuler(){
   rt.style.display=rl.style.display=on?"":"none";
   if(!on)return;
   rt.innerHTML=""; rl.innerHTML="";
-  var W=rt.clientWidth, H=rl.clientHeight, step=100;
+  var W=rt.clientWidth, H=rl.clientHeight;
+  var step=view.k<0.3?200:view.k<0.6?100:view.k<1.2?50:25;
   var wx0=-view.x/view.k, wx1=(W-view.x)/view.k;
   var wy0=-view.y/view.k, wy1=(H-view.y)/view.k;
   for(var x=Math.floor(wx0/step)*step;x<=wx1;x+=step){
@@ -163,7 +178,9 @@ function renderEdges(){
     if(kd.glow>0)
       mk("path",{class:"edge-glow",fill:"none",d:d,stroke:col,"stroke-width":lw*3.2,opacity:kd.glow,"stroke-dasharray":kd.dash},g);
     var arrowOn=ed.arrow===false?false:kd.arrow;
-    var mid=KIND[ed.kind]?("arr-"+ed.kind):"arr-beam";
+    var mid;
+    if(ed.color){ mid="arr-"+ed.id; ensureColorMarker(mid,ed.color); }
+    else mid=KIND[ed.kind]?("arr-"+ed.kind):"arr-beam";
     mk("path",{class:"edge-main",fill:"none",d:d,stroke:col,"stroke-width":lw,
       "stroke-dasharray":kd.dash,"marker-end":arrowOn?("url(#"+mid+")"):""},g);
   });
@@ -352,7 +369,7 @@ function renderPanel(){
   box.innerHTML=
     '<h3>'+t.name+'</h3><div class="sub">'+t.en+' · '+n.type+'</div>'+
     '<div class="field"><label>器件标注（如 激光源模块 / 透镜 / 光电探测器）</label>'+
-      '<input type="text" id="pLabel" value="'+String(n.label||"").replace(/"/g,"&quot;")+'"></div>'+
+      '<input type="text" id="pLabel" value="'+escAttr(n.label)+'"></div>'+
     '<div class="row2">'+
       '<div class="field"><label>旋转角</label><input type="number" id="pRot" step="15" value="'+(n.rot||0)+'"></div>'+
       '<div class="field"><label>缩放</label><input type="range" id="pScale" min="0.3" max="4" step="0.05" value="'+(n.s||1)+'"></div></div>'+
@@ -637,7 +654,7 @@ function loadTemplate(name){
   var NM={tdlas:"TDLAS",lites:"LITES","tdlas-principle":"TDLAS 原理","lites-principle":"LITES 原理",flow:"技术路线图"};
   var nm=NM[name]||name;
   if(state.nodes.length&&!confirm("载入 "+nm+" 模板将替换当前画布，确定？")){tplSelect.value=currentTpl;return;}
-  commit(); var d=t(); state.nodes=d.nodes; state.edges=d.edges;
+  commit(); var d=t(); state.nodes=d.nodes; state.edges=d.edges; purgeEdges();
   currentTpl=name; selNodes=[];selEdge=null;renderAll();setTimeout(fitView,30);save();
 }
 var tplSelect=document.getElementById("tplSelect");
@@ -658,7 +675,7 @@ document.getElementById("jsonFile").onchange=function(e){
   rd.onload=function(){try{var d=JSON.parse(rd.result);
     commit();state.nodes=d.nodes||[];state.edges=d.edges||[];
     if(d.settings)state.settings=Object.assign(state.settings,d.settings);
-    selNodes=[];selEdge=null;renderAll();setTimeout(fitView,30);save();
+    purgeEdges(); selNodes=[];selEdge=null;renderAll();setTimeout(fitView,30);save();
   }catch(err){alert("工程文件解析失败："+err.message)}};
   rd.readAsText(f);
 };
@@ -672,8 +689,9 @@ function download(blob,name){
 /* ---------- 导出 SVG / PNG ---------- */
 function buildExportNode(includeRef){
   var bb=contentBBox(), clone=svg.cloneNode(true);
-  clone.querySelectorAll(".port,.selbox,.edge-hit,#overlay,#gridRect,.hitrect")
+  clone.querySelectorAll(".port,.selbox,.edge-hit,#overlay,#gridRect,.hitrect,.marquee")
     .forEach(n=>n.remove());
+  clone.querySelectorAll(".edge.sel,.node.sel").forEach(n=>n.classList.remove("sel"));
   if(!includeRef){var rl=clone.querySelector("#refLayer"); if(rl)rl.innerHTML="";}
   clone.setAttribute("xmlns",SVGNS);
   clone.setAttribute("viewBox",bb.x+" "+bb.y+" "+bb.w+" "+bb.h);
